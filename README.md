@@ -14,7 +14,7 @@ Dieses Scaffold gibt dir ein einfaches System, das Claude Code automatisch nutzt
 
 ```bash
 # 1. Repo klonen
-git clone https://github.com/user/vibe-coding-scaffold mein-projekt
+git clone https://github.com/ProduktEntdecker/vibe-coding-scaffold mein-projekt
 cd mein-projekt
 
 # 2. CLAUDE.md anpassen
