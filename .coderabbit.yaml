@@ -1,0 +1,32 @@
+# CodeRabbit Configuration (OPTIONAL)
+# Nur nötig wenn du CodeRabbit als Code Review Tool nutzt.
+# CodeRabbit ist für Open-Source-Repos kostenlos.
+# Für private Repos gibt es einen Free-Tier mit Limits oder Pro ab $258/year.
+# Alternativen: Claude Code Review, GitHub Copilot, manuelle Checkliste
+#
+# Setup: coderabbit.ai → Repo verbinden → fertig
+# Docs: https://docs.coderabbit.ai/guides/configuration
+
+language: de-DE
+
+reviews:
+  profile: assertive
+  path_instructions:
+    - path: "src/**"
+      instructions: "Prüfe auf Security-Probleme, fehlende Error-Handling und Test-Coverage."
+    - path: "*.md"
+      instructions: "Prüfe auf Konsistenz und Vollständigkeit der Dokumentation."
+  pre_merge_checks:
+    title:
+      mode: error
+      instructions: "Titel muss beschreibend sein und dem Format 'feat/fix/chore: beschreibung' folgen."
+    description:
+      mode: warning
+      instructions: "PR-Beschreibung soll erklären WARUM, nicht nur WAS geändert wurde."
+    custom_checks:
+      - name: "No Hardcoded Secrets"
+        mode: error
+        instructions: "Blockiere API-Keys, Tokens, Passwörter und Credentials im Code."
+
+chat:
+  auto_reply: true
