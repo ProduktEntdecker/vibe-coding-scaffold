@@ -1,0 +1,69 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code when working with code in this repository.
+
+## Project Overview
+
+**Project Name**: {{PROJECT_NAME}}
+**Type**: {{PROJECT_TYPE}}
+**Status**: Development
+
+## Commands
+
+```bash
+# Development
+{{DEV_COMMAND}}
+
+# Testing
+{{TEST_COMMAND}}
+
+# Build
+{{BUILD_COMMAND}}
+```
+
+## Project Structure
+
+```
+{{PROJECT_STRUCTURE}}
+```
+
+## Key Patterns
+
+### Code Style
+- Follow existing patterns in the codebase
+- Write tests for new functionality
+- Keep functions small and focused
+
+### Security
+- NEVER commit secrets or API keys
+- Use .env.example for documenting required variables
+- Pre-commit hook scans for secrets automatically
+
+### Git Workflow
+- Descriptive commit messages
+- Feature branches for new work
+- PR reviews before merging
+
+## Important Files
+
+| File | Purpose |
+|------|---------|
+| `.env.example` | Template for environment variables |
+| `scripts/hooks/pre-commit` | Security scanning hook |
+
+## Security Notes
+
+Pre-commit hook blocks:
+- API keys (Anthropic, OpenAI, AWS, GitHub)
+- PII (German IBAN, phone numbers, emails)
+- Sensitive files (.env, private keys)
+
+To bypass (NOT RECOMMENDED):
+```bash
+git commit --no-verify
+```
+
+## References
+
+- Infrastructure Docs: `~/Documents/GitHub/infrastructure-docs/`
+- Security Guidelines: `~/Documents/GitHub/infrastructure-docs/SECURITY.md`

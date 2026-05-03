@@ -43,9 +43,51 @@ claude
 ├── LEARNINGS.md           # Wissen das über Sessions erhalten bleibt
 ├── TOOLS.md               # Welche Tools nutzt du? (Kosten, Commands)
 ├── .coderabbit.yaml       # Code Review Config (optional, nur für CodeRabbit)
-└── sessions/              # Session-Notizen für Handover
-    └── 2026-01-15-auth-eingebaut.md  (Beispiel)
+├── sessions/              # Session-Notizen für Handover
+│   └── 2026-01-15-auth-eingebaut.md  (Beispiel)
+│
+├── commands/              # Slash-Commands für Claude Code
+│   ├── start.md           # /start — Session-Beginn (sync, context, status)
+│   └── wrap.md            # /wrap  — Session-Ende (learnings, notes, push)
+│
+├── skills/                # Wiederverwendbare Skills
+│   ├── develop/           # /develop — strukturierter Dev-Workflow
+│   └── init-repo/         # /init-repo — neues Projekt scaffolden
+│
+├── hooks/                 # Pre-Tool-Hooks für Workflow-Schutz
+│   ├── enforce-branch.sh           # blockt commits/pushes auf main/master
+│   └── enforce-branch-naming.sh    # erzwingt feat/NR-name-Pattern
+│
+└── setup.sh               # Installiert alles nach ~/.claude/
 ```
+
+## Slash-Commands & Hooks installieren
+
+```bash
+bash setup.sh
+```
+
+Installiert nach `~/.claude/`:
+- `/start`, `/wrap`, `/develop`, `/init-repo` als Slash-Commands
+- Branch-Protection-Hooks (auto-aktiviert via `~/.claude/settings.json`)
+
+Voraussetzung: `jq` (`brew install jq`).
+
+### Was die Slash-Commands tun
+
+| Command | Zweck |
+|---------|-------|
+| `/start` | Repo syncen, Kontext laden, letzte Session-Notiz lesen, Status anzeigen |
+| `/wrap` | Learnings sichern, Session-Notiz schreiben, committen, pushen |
+| `/develop` | Strukturierter Dev-Workflow (Issue → Branch → Code → Tests → Review → PR) |
+| `/init-repo` | Neues Projekt scaffolden mit allen Templates dieses Repos |
+
+### Was die Hooks tun
+
+| Hook | Schutz |
+|------|--------|
+| `enforce-branch.sh` | Blockt `git commit` / `git push` direkt auf `main` oder `master` |
+| `enforce-branch-naming.sh` | Erzwingt Branch-Namen wie `feat/42-beschreibung` |
 
 ## Wie funktioniert das?
 
