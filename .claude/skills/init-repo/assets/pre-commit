@@ -84,8 +84,6 @@ echo -e "${YELLOW}[2/3] Scanning for PII...${NC}"
 PII_PATTERNS=(
     # German IBAN
     'DE[0-9]{20}'
-    # Email addresses (but allow example.com and test domains)
-    '[A-Za-z0-9._%+-]+@(?!example\.com|test\.com|localhost)[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
     # German phone numbers
     '\+49[0-9 ()-]{6,}'
 )
@@ -97,6 +95,17 @@ for pattern in "${PII_PATTERNS[@]}"; do
         FAILED=1
     fi
 done
+
+# Email addresses: match with ERE (no lookahead), then drop example/test/localhost
+# domains. grep -E has no lookahead and grep -P is not portable, so we filter after.
+EMAIL_HITS=$(git diff --cached -U0 \
+    | grep -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
+    | grep -viE '@(example\.(com|org|net)|test\.com|localhost)' || true)
+if [ -n "$EMAIL_HITS" ]; then
+    echo -e "${RED}BLOCKED: Found potential email address (PII)${NC}"
+    echo "$EMAIL_HITS" | head -3
+    FAILED=1
+fi
 
 if [ $FAILED -eq 0 ]; then
     echo -e "${GREEN}No PII detected${NC}"
@@ -117,7 +126,8 @@ SENSITIVE_FILES=(
     'id_ed25519'
 )
 
-for file in $STAGED_FILES; do
+while IFS= read -r file; do
+    [ -z "$file" ] && continue
     for pattern in "${SENSITIVE_FILES[@]}"; do
         if echo "$file" | grep -E "$pattern" > /dev/null 2>&1; then
             # Allow .env.example and similar template files
@@ -128,7 +138,7 @@ for file in $STAGED_FILES; do
             FAILED=1
         fi
     done
-done
+done <<< "$STAGED_FILES"
 
 if [ $FAILED -eq 0 ]; then
     echo -e "${GREEN}No sensitive files detected${NC}"
@@ -143,8 +153,8 @@ echo -e "${YELLOW}━━━━━━━━━━━━━━━━━━━━�
 if [ $FAILED -eq 1 ]; then
     echo -e "${RED}COMMIT BLOCKED - Security issues found${NC}"
     echo ""
-    echo "To bypass (NOT RECOMMENDED): git commit --no-verify"
-    echo "To fix: Remove secrets/PII from staged files"
+    echo "To fix: remove the secrets/PII from your staged files, then commit again."
+    echo "False positive? Add a narrow allowlist entry rather than bypassing the hook."
     echo ""
     exit 1
 else

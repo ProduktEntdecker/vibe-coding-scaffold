@@ -7,12 +7,14 @@
 > and authenticate each CLI (`gh auth login`, `vercel login`, etc.).
 
 ## AI & coding
+
 | Tool | Cost | Purpose |
 |------|------|---------|
 | Claude Code | Pro or Max subscription | AI coding agent |
 | [Code review] | [see CLAUDE.md] | AI code review |
 
 ### Code-review options (GitHub PR reviewers)
+
 Add one or more to your repo — they comment independently on each PR. See
 `CLAUDE.md` for exact triggers and doc links.
 
@@ -26,6 +28,7 @@ Add one or more to your repo — they comment independently on each PR. See
 | Manual | Free | Review checklist in `CLAUDE.md` |
 
 ## Development
+
 | Tool | Cost | Purpose |
 |------|------|---------|
 | GitHub | Free | Repos, issues, PRs |
@@ -34,12 +37,14 @@ Add one or more to your repo — they comment independently on each PR. See
 | [Database] | [Free/Pro] | [e.g. Supabase, PlanetScale, Turso] |
 
 ## Productivity
+
 | Tool | Cost | Purpose |
 |------|------|---------|
 | [Notes] | [Free] | [e.g. Obsidian, Notion — for session handover] |
 | [Project management] | [Free/Pro] | [e.g. Linear, GitHub Issues, Trello] |
 
 ## MCP servers (optional)
+
 MCP (Model Context Protocol) extends Claude Code with external tools, so Claude can
 interact with these services directly.
 

@@ -210,7 +210,7 @@ Update issues with improvements.
 
 ## 5.1 Create Directory Structure
 
-Run `scripts/init-repo.sh` or create manually:
+Run `.claude/skills/init-repo/scripts/init-repo.sh` or create manually:
 
 ```
 project/

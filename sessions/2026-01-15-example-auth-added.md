@@ -17,8 +17,9 @@ log-out work end to end; sessions persist across reloads.
 - [x] Tests for the happy path + wrong-password case (PR #12, merged)
 
 ## Key findings
-- The auth SDK needs the session cookie set with `httpOnly` + `sameSite=lax`,
-  otherwise the client can't read the session on reload.
+- Set the session cookie `httpOnly` + `sameSite=lax`: `httpOnly` keeps client JS
+  from reading it (mitigates XSS), and the browser resends it automatically, so
+  the server restores the session on reload.
 - Rate-limit the login route — added a simple per-IP limiter.
 
 ## Open items for next session

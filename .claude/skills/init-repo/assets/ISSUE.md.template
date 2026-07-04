@@ -78,8 +78,7 @@
 
 - [ ] All acceptance criteria met
 - [ ] Tests written and passing
-- [ ] Code reviewed (parallel review agents)
-- [ ] CodeRabbit approved
+- [ ] Code reviewed and approved (see CLAUDE.md → Code Review)
 - [ ] PR merged to main
 - [ ] Branch deleted
 

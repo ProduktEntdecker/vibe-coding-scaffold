@@ -91,7 +91,7 @@ claude
 
 Then, inside Claude Code, use the two bundled skills:
 
-```
+```text
 /init-repo          # interview → PRD → plan → issues → scaffolding (new projects)
 /develop #1         # take issue #1 all the way to a merged PR
 ```
@@ -118,7 +118,7 @@ Both are reviewer-agnostic: they work with whichever code-review option you pick
 
 ## Files
 
-```
+```text
 ├── CLAUDE.md              # Central control for Claude Code (read automatically on start)
 ├── ONE-THING.md           # Focus: the single most important goal right now
 ├── LEARNINGS.md           # Knowledge that survives across sessions
@@ -133,18 +133,18 @@ Both are reviewer-agnostic: they work with whichever code-review option you pick
 **1. Start a session.** Claude reads `CLAUDE.md` automatically, so it knows your
 workflow. Then point it at the last session note and your focus:
 
-```
+```text
 "Read the latest note in sessions/ and ONE-THING.md.
  Where did we leave off, and what's the goal today?"
 ```
 
 **2. Develop.** Claude follows the workflow in `CLAUDE.md`:
-`code → tests → review → commit`. Never commit directly to `main` — always
-Issue → Branch → PR → Review → Merge (the `/develop` skill does this for you).
+`code → tests → commit → PR → review → merge`. Never commit directly to `main` —
+always Issue → Branch → PR → Review → Merge (the `/develop` skill does this for you).
 
 **3. End the session.** Save the knowledge:
 
-```
+```text
 "Write a session note in sessions/ and update LEARNINGS.md with what we learned."
 ```
 

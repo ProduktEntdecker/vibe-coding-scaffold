@@ -34,6 +34,12 @@ if [ -z "$PROJECT_NAME" ]; then
     PROJECT_NAME="$(basename "$TARGET_DIR")"
 fi
 
+# Derive a valid identifier (dir/module name) from the display name.
+# Project names may contain spaces/uppercase/hyphens; those are invalid in a
+# Python module path, so keep PROJECT_NAME for display and MODULE_NAME for code.
+MODULE_NAME="$(printf '%s' "$PROJECT_NAME" | tr '[:upper:] ' '[:lower:]_' | tr -cd '[:alnum:]_-')"
+[ -z "$MODULE_NAME" ] && MODULE_NAME="app"
+
 # Auto-detect project type
 detect_project_type() {
     if [ -f "$TARGET_DIR/pyproject.toml" ] || [ -f "$TARGET_DIR/setup.py" ] || [ -f "$TARGET_DIR/requirements.txt" ]; then
@@ -89,9 +95,9 @@ mkdir -p docs
 
 case "$PROJECT_TYPE" in
     python)
-        mkdir -p "src/$PROJECT_NAME"
+        mkdir -p "src/$MODULE_NAME"
         mkdir -p tests
-        touch "src/$PROJECT_NAME/__init__.py"
+        touch "src/$MODULE_NAME/__init__.py"
         touch tests/conftest.py
         echo -e "${GREEN}Python structure created${NC}"
         ;;
@@ -148,8 +154,8 @@ if [ ! -f "CLAUDE.md" ]; then
         # Add project-specific commands
         case "$PROJECT_TYPE" in
             python)
-                sed -i '' -e 's/{{DEV_COMMAND}}/python -m src.'"$PROJECT_NAME"'/g' CLAUDE.md 2>/dev/null || \
-                sed -i -e 's/{{DEV_COMMAND}}/python -m src.'"$PROJECT_NAME"'/g' CLAUDE.md
+                sed -i '' -e 's/{{DEV_COMMAND}}/python -m src.'"$MODULE_NAME"'/g' CLAUDE.md 2>/dev/null || \
+                sed -i -e 's/{{DEV_COMMAND}}/python -m src.'"$MODULE_NAME"'/g' CLAUDE.md
                 sed -i '' -e 's/{{TEST_COMMAND}}/pytest tests\/ -v/g' CLAUDE.md 2>/dev/null || \
                 sed -i -e 's/{{TEST_COMMAND}}/pytest tests\/ -v/g' CLAUDE.md
                 sed -i '' -e 's/{{BUILD_COMMAND}}/pip install -e ./g' CLAUDE.md 2>/dev/null || \

@@ -4,11 +4,14 @@ End-to-end delivery of a single issue: issue → branch/worktree → implement �
 
 ## Usage
 ```
-/develop #42                    Single GitHub issue
-/develop ABC-13                 Issue tracker ID (e.g. Linear)
-/develop "add dark mode"        Feature description → creates an issue first
+/develop #42                    GitHub issue number (the default)
+/develop "add dark mode"        Feature description → creates a GitHub issue first
 /develop --resume               Resume interrupted work
 ```
+
+> The workflow below is GitHub-native (`gh issue`, `Closes #…`). Other trackers
+> (Linear, Jira) work only if their MCP server is configured — otherwise stick to
+> GitHub issue numbers.
 
 ---
 

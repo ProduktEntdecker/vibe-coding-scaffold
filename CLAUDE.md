@@ -10,12 +10,13 @@ This repo ships two Claude Code skills in `.claude/skills/`:
 - **`/init-repo`** — initialize a new project (interview → PRD → plan → issues → scaffolding).
 - **`/develop`** — deliver one issue end to end (branch → implement → review → PR → merge).
 
-Use `/init-repo` once when starting; use `/develop <issue>` for each feature or bug.
+Use `/init-repo` once when starting a new project; use `/develop <issue>` for each feature or bug.
 
 ## Workflow (NON-NEGOTIABLE)
 ```
-Issue → Branch (feat/NR-desc) → PR → Review → Merge
+Issue → Branch (feat/<issue>-<short-desc>) → PR → Review → Merge
 ```
+(The `/develop` skill uses this exact branch convention.)
 - NEVER commit directly to `main`.
 - 1 issue = 1 PR.
 - Put `Closes #NR` in the PR body.
