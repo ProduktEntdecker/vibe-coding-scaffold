@@ -1,15 +1,15 @@
 # Learnings
 
-> Akkumuliertes Wissen aus allen Sessions. Claude liest das beim Session-Start.
+> Accumulated knowledge from every session. Claude reads this at session start.
 
 ## Format
 ```
-### YYYY-MM-DD — Kurzbeschreibung
-- Was wurde gelernt
-- Was hat funktioniert / nicht funktioniert
-- Pattern oder Anti-Pattern entdeckt
+### YYYY-MM-DD — short description
+- What was learned
+- What worked / what didn't
+- Pattern or anti-pattern discovered
 ```
 
 ---
 
-<!-- Neue Learnings oben einfügen -->
+<!-- Add new learnings at the top -->

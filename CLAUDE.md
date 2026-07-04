@@ -1,59 +1,68 @@
 # CLAUDE.md — Vibe Coding Scaffold
 
-## Projekt
-- Name: [DEIN-PROJEKT]
-- Typ: [nextjs | react | python | swift | generic]
+## Project
+- Name: [YOUR-PROJECT]
+- Type: [nextjs | react | python | swift | generic]
 - Repo: [github.com/user/repo]
 
-## Workflow (NICHT VERHANDELBAR)
+## Bundled skills
+This repo ships two Claude Code skills in `.claude/skills/`:
+- **`/init-repo`** — initialize a new project (interview → PRD → plan → issues → scaffolding).
+- **`/develop`** — deliver one issue end to end (branch → implement → review → PR → merge).
+
+Use `/init-repo` once when starting; use `/develop <issue>` for each feature or bug.
+
+## Workflow (NON-NEGOTIABLE)
 ```
 Issue → Branch (feat/NR-desc) → PR → Review → Merge
 ```
-- NIE direkt auf `main` committen
-- 1 Issue = 1 PR
-- `Closes #NR` im PR-Body
-- Pre-commit hooks NICHT umgehen (`--no-verify` ist verboten)
+- NEVER commit directly to `main`.
+- 1 issue = 1 PR.
+- Put `Closes #NR` in the PR body.
+- Do NOT bypass pre-commit hooks (`--no-verify` is forbidden).
 
 ## Code Review
-Vor jedem Merge muss ein Review stattfinden. Wähle eine Option:
+A review must happen before every merge. Pick one option:
 
-| Option | Tool | Kosten |
-|--------|------|--------|
-| **A) CodeRabbit** | `coderabbit review --plain` | Open Source: kostenlos / Private: ab $258/year |
-| **B) Claude Code** | `claude "Reviewe den aktuellen PR auf Bugs, Security und Code-Qualität"` | im Abo enthalten |
-| **C) GitHub Copilot** | Auto-Review in GitHub PRs | ab $10/mo |
-| **D) Manuell** | Eigene Review-Checkliste (siehe unten) | kostenlos |
+| Option | Tool | Cost |
+|--------|------|------|
+| **A) CodeRabbit** | Connect the repo at coderabbit.ai (`.coderabbit.yaml` is included) | Free for open source / paid for private repos |
+| **B) Claude Code** | `claude "Review the current PR for bugs, security, and code quality"` | Included in your Claude subscription |
+| **C) GitHub Copilot** | Automatic review on GitHub PRs | Paid add-on |
+| **D) Manual** | Your own checklist (below) | Free |
 
 <details>
-<summary>Manuelle Review-Checkliste</summary>
+<summary>Manual review checklist</summary>
 
-- [ ] Keine Secrets im Code (API Keys, Tokens, Passwörter)
-- [ ] Error Handling vorhanden
-- [ ] Tests für neue Funktionen
-- [ ] Keine console.log/print Statements
-- [ ] PR-Beschreibung erklärt WARUM, nicht nur WAS
+- [ ] No secrets in the code (API keys, tokens, passwords)
+- [ ] Error handling is present
+- [ ] Tests for new functionality
+- [ ] No stray `console.log` / `print` statements
+- [ ] The PR description explains WHY, not just WHAT
 </details>
 
-## Session Start
-1. Letzte Session-Notiz lesen (im `sessions/` Ordner)
-2. Git Status prüfen, offene PRs checken
-3. `ONE-THING.md` lesen — was ist heute das wichtigste Ziel?
+## Session start
+1. Read the latest session note (in `sessions/`).
+2. Check git status and open PRs.
+3. Read `ONE-THING.md` — what is today's single most important goal?
 
-## Session Ende
-1. `LEARNINGS.md` aktualisieren (was wurde gelernt?)
-2. Session-Notiz schreiben → `sessions/YYYY-MM-DD-beschreibung.md`
-3. Offene TODOs dokumentieren
+## Session end
+1. Update `LEARNINGS.md` (what did we learn?).
+2. Write a session note → `sessions/YYYY-MM-DD-description.md`.
+3. Document any open TODOs.
 
-## Code Patterns
-- Inputs: `.trim()` bei env vars, `Array.isArray()` bei API responses
-- Shell (macOS): `[[:space:]]` statt `\s`
-- Deprecated Warnings = Stopp, sofort fixen
-- Keine Secrets in Code — nur `.env` oder Secret Manager
+## Code patterns
+- Inputs: `.trim()` env vars; `Array.isArray()` API responses before iterating.
+- Shell (macOS): use `[[:space:]]` instead of `\s`.
+- Deprecation warnings = stop and fix immediately.
+- No secrets in code — only `.env` or a secret manager.
 
 ## Tools
-| Tool | Zweck | Command |
-|------|-------|---------|
-| GitHub CLI | Issues, PRs | `gh issue`, `gh pr` |
-| Code Review | siehe oben | je nach Option |
-| [Deployment] | [z.B. Vercel, Netlify] | `vercel --prod` |
-| [Backend] | [z.B. Supabase, Firebase] | `supabase` |
+| Tool | Purpose | Command |
+|------|---------|---------|
+| GitHub CLI | issues, PRs | `gh issue`, `gh pr` |
+| Code review | see above | depends on your option |
+| [Deployment] | [e.g. Vercel, Netlify] | `vercel --prod` |
+| [Backend] | [e.g. Supabase, Firebase] | `supabase` |
+
+See `TOOLS.md` for the full tool/cost inventory and `README.md` for first-time setup.

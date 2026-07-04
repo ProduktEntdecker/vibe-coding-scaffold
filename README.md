@@ -1,100 +1,166 @@
 # Vibe Coding Scaffold
 
-Ein Template für produktionsreifes Vibe Coding mit Claude Code.
+A template for production-ready "vibe coding" with [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
 
-## Was ist das?
+## What is this?
 
-Vibe Coding ist toll zum Starten, aber ohne Struktur entstehen schnell Probleme:
-Code-Qualität leidet, Wissen geht zwischen Sessions verloren, Projekte werden chaotisch.
+Vibe coding — letting an AI agent drive most of the implementation — is great for
+getting started, but without structure it goes sideways fast: code quality slips,
+knowledge is lost between sessions, and projects turn into a mess.
 
-Dieses Scaffold gibt dir ein einfaches System, das Claude Code automatisch nutzt:
-**CLAUDE.md steuert den Workflow, Session-Handover sichert dein Wissen.**
+This scaffold gives you a small system that Claude Code uses automatically:
+**`CLAUDE.md` drives the workflow, session handover preserves your knowledge, and
+two bundled skills (`/init-repo`, `/develop`) turn ideas into shipped features.**
+
+The whole trick: **Claude forgets between sessions, but Markdown doesn't.**
+
+---
+
+## Prerequisites — set up your tools first (newbie-friendly)
+
+You don't need everything below to start. The **required** tools get you running;
+the **optional** ones are only needed if your project actually deploys to Vercel,
+uses Supabase, etc. Commands are for **macOS**; Linux notes are inline, and on
+**Windows** use [WSL2](https://learn.microsoft.com/windows/wsl/install) and follow
+the Linux steps.
+
+### 0. A package manager (macOS)
+
+[Homebrew](https://brew.sh) is the easiest way to install the CLIs below:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+*(Linux: use your distro's package manager — `apt`, `dnf`, `pacman` — or Homebrew on Linux.)*
+
+### 1. Required
+
+| Tool | What it's for | Install (macOS) | Then |
+|------|---------------|-----------------|------|
+| **git** | version control | `brew install git` | `git config --global user.name "You"` + `...user.email` |
+| **GitHub CLI (`gh`)** | issues, PRs, repos from the terminal | `brew install gh` | **`gh auth login`** ← people forget this one |
+| **Claude Code (`claude`)** | the AI coding agent | `npm install -g @anthropic-ai/claude-code` | run `claude` and log in |
+| **Node.js + npm** | needed for Claude Code and JS/TS projects | `brew install node` | `node --version` (≥ 18) |
+| **jq** | JSON parsing used by the `/develop` workflow | `brew install jq` | `jq --version` |
+
+> **Python projects** also need Python 3: `brew install python` (adds `python3`, `pip3`, and `pytest` via `pip install pytest`).
+
+### 2. Optional — only if your project uses them
+
+| Tool | Install when… | Install | Then |
+|------|---------------|---------|------|
+| **Vercel CLI (`vercel`)** | you deploy a web app to Vercel | `npm install -g vercel` | `vercel login` |
+| **Supabase CLI (`supabase`)** | you use Supabase (DB/auth) | `brew install supabase/tap/supabase` | `supabase login` |
+| **CodeRabbit** | you want AI PR review (option A below) | *no install* — sign in at [coderabbit.ai](https://coderabbit.ai) and connect your repo | — |
+
+### 3. Verify everything
+
+```bash
+git --version && gh --version && claude --version && node --version && jq --version
+gh auth status        # should say "Logged in to github.com"
+```
+
+**Newbie tips & gotchas:**
+- **`gh auth login` is the step most people skip** — without it, `gh issue`/`gh pr` fail.
+- **Never commit secrets.** Put keys in a local `.env` (git-ignored). The bundled
+  pre-commit hook blocks common API-key/secret patterns before they land.
+- **Shell quoting bites:** use single quotes for values with `!` or `$`
+  (`PASSWORD='a!b'`), and `printf '%s'` (not `echo`) when piping a key into a CLI —
+  `echo` adds a newline that breaks many API keys.
+- **Start small.** You don't need Vercel + Supabase + CodeRabbit on day one.
+  `CLAUDE.md` + `ONE-THING.md` + `git` + `gh` are enough for your first session.
+
+---
 
 ## Quick Start
 
 ```bash
-# 1. Repo klonen
-git clone https://github.com/ProduktEntdecker/vibe-coding-scaffold mein-projekt
-cd mein-projekt
+# 1. Clone this template into your new project
+git clone https://github.com/ProduktEntdecker/vibe-coding-scaffold my-project
+cd my-project
+rm -rf .git && git init          # start your own history
 
-# 2. CLAUDE.md anpassen
-# → Projektname, Typ und Repo eintragen
+# 2. Personalize CLAUDE.md (project name, type, repo) and set ONE-THING.md
+#    (or just run /init-repo below — it does this for you)
 
-# 3. ONE-THING.md setzen
-# → Was willst du in der ersten Session erreichen?
+# 3. Pick a code-review option (see CLAUDE.md "Code Review")
 
-# 4. Code Review einrichten (wähle eine Option)
-# → Option A: CodeRabbit — coderabbit.ai → Repo verbinden
-#   (Open Source: kostenlos / Private Repos: limitiert oder $258/year)
-# → Option B: Claude Code selbst als Reviewer nutzen (im Abo enthalten)
-# → Option C: GitHub Copilot Code Review (ab $10/mo)
-# → Option D: Manuelle Checkliste (in CLAUDE.md enthalten)
-
-# 5. Los geht's
+# 4. Start Claude Code
 claude
 ```
 
-## Dateien
+Then, inside Claude Code, use the two bundled skills:
 
 ```
-├── CLAUDE.md              # Zentrale Steuerung für Claude Code
-│                          # (Claude liest das automatisch beim Start)
-├── ONE-THING.md           # Fokus: Was ist das wichtigste Ziel?
-├── LEARNINGS.md           # Wissen das über Sessions erhalten bleibt
-├── TOOLS.md               # Welche Tools nutzt du? (Kosten, Commands)
-├── .coderabbit.yaml       # Code Review Config (optional, nur für CodeRabbit)
-└── sessions/              # Session-Notizen für Handover
-    └── 2026-01-15-auth-eingebaut.md  (Beispiel)
+/init-repo          # interview → PRD → plan → issues → scaffolding (new projects)
+/develop #1         # take issue #1 all the way to a merged PR
 ```
 
-## Wie funktioniert das?
+---
 
-### 1. Session starten
-Claude liest automatisch `CLAUDE.md` und kennt damit deinen Workflow.
-Dann liest du (oder Claude) die letzte Session-Notiz und `ONE-THING.md`.
+## The two bundled skills (`.claude/skills/`)
+
+This scaffold ships two Claude Code skills so a fresh clone is a real harness, not
+just docs:
+
+- **`/init-repo`** — initializes a new project end to end: a short discovery
+  interview, a PRD, an implementation plan (reviewed by parallel agents), issue
+  creation (GitHub or Linear), and security scaffolding (a secret-scanning
+  pre-commit hook). Templates live in `.claude/skills/init-repo/assets/`.
+- **`/develop`** — delivers one issue at a time: issue → branch/worktree →
+  implement (TDD when it matters) → **local review pass** → PR → code review →
+  merge → cleanup. It encodes hard-won anti-patterns (branch drift, edge-case
+  bugs, review-quota etiquette) so you don't rediscover them.
+
+Both are reviewer-agnostic: they work with whichever code-review option you pick.
+
+---
+
+## Files
 
 ```
-"Hey Claude, lies die letzte Session-Notiz und ONE-THING.md.
- Was war der Stand und was ist heute dran?"
+├── CLAUDE.md              # Central control for Claude Code (read automatically on start)
+├── ONE-THING.md           # Focus: the single most important goal right now
+├── LEARNINGS.md           # Knowledge that survives across sessions
+├── TOOLS.md               # Your tools, their cost, and commands
+├── .coderabbit.yaml       # Code-review config (only used if you pick CodeRabbit)
+├── .claude/skills/        # Bundled /init-repo and /develop skills
+└── sessions/              # Session notes for handover between sessions
 ```
 
-### 2. Entwickeln
-Claude folgt dem Workflow aus `CLAUDE.md`:
-```
-Code schreiben → Tests schreiben → Review → Commit
-```
-Wichtig: Nie direkt auf `main`. Immer Issue → Branch → PR → Review → Merge.
+## How it works
 
-### 3. Session beenden
-Am Ende jeder Session: Wissen sichern.
+**1. Start a session.** Claude reads `CLAUDE.md` automatically, so it knows your
+workflow. Then point it at the last session note and your focus:
 
 ```
-"Hey Claude, schreib eine Session-Notiz in sessions/ und
- update LEARNINGS.md mit dem was wir heute gelernt haben."
+"Read the latest note in sessions/ and ONE-THING.md.
+ Where did we leave off, and what's the goal today?"
 ```
 
-Das ist der ganze Trick: **Claude vergisst zwischen Sessions, aber Markdown nicht.**
+**2. Develop.** Claude follows the workflow in `CLAUDE.md`:
+`code → tests → review → commit`. Never commit directly to `main` — always
+Issue → Branch → PR → Review → Merge (the `/develop` skill does this for you).
 
-## Warum dieses Setup?
+**3. End the session.** Save the knowledge:
 
-| Problem | Lösung |
-|---------|--------|
-| Claude vergisst zwischen Sessions | `LEARNINGS.md` + Session-Handover |
-| Code-Qualität ohne menschlichen Reviewer | AI Code Review (CodeRabbit, Claude, Copilot) |
-| Kein Fokus, zu viele Baustellen | `ONE-THING.md` pro Session |
-| Secrets landen im Code | Review-Checks + `.env` Konvention |
-| Jedes Projekt funktioniert anders | `CLAUDE.md` erzwingt einheitlichen Workflow |
+```
+"Write a session note in sessions/ and update LEARNINGS.md with what we learned."
+```
 
-## Tipps für den Einstieg
+## Why this setup?
 
-1. **Fang klein an.** Du brauchst nicht alle Tools sofort. `CLAUDE.md` + `ONE-THING.md` reichen für den Start.
-2. **Session-Notizen sind Gold.** Auch wenn es sich umständlich anfühlt — nach 2 Wochen wirst du froh sein.
-3. **Code Review ist Pflicht.** Egal welches Tool: Nie ohne Review mergen. Claude macht Fehler.
-4. **LEARNINGS.md pflegen.** Wenn Claude den gleichen Fehler zweimal macht, schreib es rein.
+| Problem | Solution |
+|---------|----------|
+| Claude forgets between sessions | `LEARNINGS.md` + session handover in `sessions/` |
+| Code quality with no human reviewer | AI code review (CodeRabbit / Claude / Copilot) or a manual checklist |
+| No focus, too many half-finished things | `ONE-THING.md` per session |
+| Secrets end up in the code | Pre-commit secret scanning + `.env` convention |
+| Every project works differently | `CLAUDE.md` enforces one workflow; `/init-repo` + `/develop` standardize delivery |
 
-## Weiterführend
+## Further reading
 
-- [Claude Code Docs](https://docs.anthropic.com/en/docs/claude-code)
-- [CLAUDE.md Best Practices](https://docs.anthropic.com/en/docs/claude-code/claude-md)
-- [CodeRabbit](https://coderabbit.ai) — Open Source: kostenlos, Private Repos: Pro-Plan
-- [MCP Server einrichten](https://docs.anthropic.com/en/docs/claude-code/mcp)
+- [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code)
+- [CLAUDE.md best practices](https://docs.anthropic.com/en/docs/claude-code/claude-md)
+- [Setting up MCP servers](https://docs.anthropic.com/en/docs/claude-code/mcp)
+- [CodeRabbit](https://coderabbit.ai) — free for open source, paid for private repos
