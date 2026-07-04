@@ -51,7 +51,7 @@ the Linux steps.
 |------|---------------|---------|------|
 | **Vercel CLI (`vercel`)** | you deploy a web app to Vercel | `npm install -g vercel` | `vercel login` |
 | **Supabase CLI (`supabase`)** | you use Supabase (DB/auth) | `brew install supabase/tap/supabase` | `supabase login` |
-| **CodeRabbit** | you want AI PR review (option A below) | *no install* — sign in at [coderabbit.ai](https://coderabbit.ai) and connect your repo | — |
+| **An AI PR reviewer** | you want automated code review on PRs | *no install* — add a bot to your repo (CodeRabbit, Claude, Codex, Copilot, or Gemini) | see `CLAUDE.md` → Code Review |
 
 ### 3. Verify everything
 
@@ -153,7 +153,7 @@ Issue → Branch → PR → Review → Merge (the `/develop` skill does this for
 | Problem | Solution |
 |---------|----------|
 | Claude forgets between sessions | `LEARNINGS.md` + session handover in `sessions/` |
-| Code quality with no human reviewer | AI code review (CodeRabbit / Claude / Copilot) or a manual checklist |
+| Code quality with no human reviewer | AI PR reviewers (CodeRabbit, Claude, Codex, Copilot, Gemini) or a manual checklist — see `CLAUDE.md` |
 | No focus, too many half-finished things | `ONE-THING.md` per session |
 | Secrets end up in the code | Pre-commit secret scanning + `.env` convention |
 | Every project works differently | `CLAUDE.md` enforces one workflow; `/init-repo` + `/develop` standardize delivery |

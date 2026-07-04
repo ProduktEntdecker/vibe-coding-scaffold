@@ -22,14 +22,22 @@ Issue → Branch (feat/NR-desc) → PR → Review → Merge
 - Do NOT bypass pre-commit hooks (`--no-verify` is forbidden).
 
 ## Code Review
-A review must happen before every merge. Pick one option:
+A review must happen before every merge. Add one or more **AI PR reviewers** to
+your GitHub repo — each one comments independently on every PR, so you can run
+several at once. For open-source repos, CodeRabbit and Gemini are free.
 
-| Option | Tool | Cost |
-|--------|------|------|
-| **A) CodeRabbit** | Connect the repo at coderabbit.ai (`.coderabbit.yaml` is included) | Free for open source / paid for private repos |
-| **B) Claude Code** | `claude "Review the current PR for bugs, security, and code quality"` | Included in your Claude subscription |
-| **C) GitHub Copilot** | Automatic review on GitHub PRs | Paid add-on |
-| **D) Manual** | Your own checklist (below) | Free |
+| Reviewer | How to add | Trigger | Cost |
+|----------|-----------|---------|------|
+| **CodeRabbit** | Connect the repo at [coderabbit.ai](https://coderabbit.ai) (`.coderabbit.yaml` is included) | Auto on PR, or comment `@coderabbitai review` | Free for OSS / paid for private |
+| **Claude** | Install the [Claude GitHub app](https://docs.anthropic.com/en/docs/claude-code/github-actions) (`claude-code-action`) | Comment `@claude`, or an auto-review workflow | Claude subscription / API |
+| **OpenAI Codex** | Enable code review in [Codex settings](https://developers.openai.com/codex/integrations/github) for the repo | Comment `@codex review`, or auto | ChatGPT plan / API |
+| **GitHub Copilot** | Add Copilot as a reviewer on the PR (GitHub-native) | Reviewers → Copilot, or auto | Copilot subscription |
+| **Gemini Code Assist** | Install the free [Gemini GitHub app](https://github.com/apps/gemini-code-assist) | Auto on PR, or comment `/gemini review` | Free |
+| **Manual** | Use the checklist below | — | Free |
+
+Customize a reviewer's behavior with its config: `.coderabbit.yaml` (CodeRabbit),
+`AGENTS.md` (Codex), or this `CLAUDE.md` (Claude). You can also review locally
+without any bot: `claude "Review the current PR for bugs, security, and code quality"`.
 
 <details>
 <summary>Manual review checklist</summary>

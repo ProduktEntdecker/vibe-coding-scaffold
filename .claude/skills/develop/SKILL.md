@@ -162,9 +162,10 @@ opened against a feature branch.
 
 ### 7. Code review — MANDATORY
 
-**Do not merge without a review.** Which reviewer you use is up to you (see the
-scaffold's `CLAUDE.md` for the A/B/C/D options — CodeRabbit, Claude Code,
-GitHub Copilot, or a manual checklist). Whichever you pick:
+**Do not merge without a review.** Which reviewer you use is up to you — see the
+scaffold's `CLAUDE.md` → Code Review for the full list of GitHub PR reviewers
+(CodeRabbit, Claude, OpenAI Codex, GitHub Copilot, Gemini Code Assist, or a
+manual checklist). You can enable more than one. Whichever you pick:
 
 1. Wait for the review to land on the PR.
 2. Read every finding. Do not merge over unaddressed P0/P1 findings.

@@ -12,12 +12,17 @@
 | Claude Code | Pro or Max subscription | AI coding agent |
 | [Code review] | [see CLAUDE.md] | AI code review |
 
-### Code-review options
-| Tool | Cost | Setup |
-|------|------|-------|
-| CodeRabbit | Free for open source, paid for private repos | `.coderabbit.yaml` in the repo, then connect it at coderabbit.ai |
-| Claude Code | Included in your subscription | `claude "Review this PR"` in the terminal |
-| GitHub Copilot | Paid add-on | Automatic on GitHub PRs |
+### Code-review options (GitHub PR reviewers)
+Add one or more to your repo — they comment independently on each PR. See
+`CLAUDE.md` for exact triggers and doc links.
+
+| Reviewer | Cost | Add it |
+|----------|------|--------|
+| CodeRabbit | Free OSS / paid private | Connect the repo at coderabbit.ai |
+| Claude | Subscription / API | Claude GitHub app (`claude-code-action`) |
+| OpenAI Codex | ChatGPT plan / API | Enable code review in Codex repo settings |
+| GitHub Copilot | Copilot subscription | Add Copilot as a PR reviewer |
+| Gemini Code Assist | Free | Install the Gemini Code Assist GitHub app |
 | Manual | Free | Review checklist in `CLAUDE.md` |
 
 ## Development
