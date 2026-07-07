@@ -40,6 +40,10 @@ fi
 MODULE_NAME="$(printf '%s' "$PROJECT_NAME" | tr '[:upper:] ' '[:lower:]_' | tr -cd '[:alnum:]_-')"
 [ -z "$MODULE_NAME" ] && MODULE_NAME="app"
 
+# Escape sed-replacement metacharacters (\ / &) so a display name containing them
+# does not break the template substitutions below.
+PROJECT_NAME_SED="$(printf '%s' "$PROJECT_NAME" | sed -e 's/[\\/&]/\\&/g')"
+
 # Auto-detect project type
 detect_project_type() {
     if [ -f "$TARGET_DIR/pyproject.toml" ] || [ -f "$TARGET_DIR/setup.py" ] || [ -f "$TARGET_DIR/requirements.txt" ]; then
@@ -147,7 +151,7 @@ fi
 if [ ! -f "CLAUDE.md" ]; then
     if [ -f "$ASSETS_DIR/CLAUDE.md.template" ]; then
         # Copy and substitute placeholders
-        sed -e "s/{{PROJECT_NAME}}/$PROJECT_NAME/g" \
+        sed -e "s/{{PROJECT_NAME}}/$PROJECT_NAME_SED/g" \
             -e "s/{{PROJECT_TYPE}}/$PROJECT_TYPE/g" \
             "$ASSETS_DIR/CLAUDE.md.template" > CLAUDE.md
 
@@ -201,7 +205,7 @@ fi
 if [ ! -f "docs/PRD.md" ]; then
     if [ -f "$ASSETS_DIR/PRD.md.template" ]; then
         DATE=$(date +%Y-%m-%d)
-        sed -e "s/{{PROJECT_NAME}}/$PROJECT_NAME/g" \
+        sed -e "s/{{PROJECT_NAME}}/$PROJECT_NAME_SED/g" \
             -e "s/{{PROJECT_TYPE}}/$PROJECT_TYPE/g" \
             -e "s/{{DATE}}/$DATE/g" \
             "$ASSETS_DIR/PRD.md.template" > docs/PRD.md

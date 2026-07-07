@@ -47,10 +47,10 @@ git fetch origin --quiet
 git checkout main && git pull --ff-only origin main
 
 # Option A: simple branch
-git checkout -b feat/{issue-id}-{short-slug}
+git checkout -b feat/<issue>-<short-desc>
 
 # Option B: isolated worktree (lets you keep main checked out elsewhere)
-git worktree add -b feat/{issue-id}-{short-slug} .worktrees/{issue-id} main
+git worktree add -b feat/<issue>-<short-desc> .worktrees/{issue-id} main
 cd .worktrees/{issue-id}
 ```
 
@@ -142,7 +142,7 @@ if [ -n "$(git rev-list HEAD..origin/main --count 2>/dev/null | grep -v '^0$')" 
   # Re-run typecheck/build after rebase: a new merge-base may surface conflicts
 fi
 
-git push -u origin feat/{issue-id}-{short-slug}
+git push -u origin feat/<issue>-<short-desc>
 
 gh pr create \
   --title "feat({scope}): {description}" \
