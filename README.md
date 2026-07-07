@@ -39,7 +39,7 @@ the Linux steps.
 |------|---------------|-----------------|------|
 | **git** | version control | `brew install git` | `git config --global user.name "You"` + `...user.email` |
 | **GitHub CLI (`gh`)** | issues, PRs, repos from the terminal | `brew install gh` | **`gh auth login`** ← people forget this one |
-| **Node.js + npm** | runtime for Claude Code + JS/TS projects (install this *before* Claude Code) | `brew install node` | `node --version` (≥ 18) |
+| **Node.js + npm** | runtime for Claude Code + JS/TS projects (install this *before* Claude Code) | `brew install node` | `node --version` (Claude Code needs **≥ 22**) |
 | **Claude Code (`claude`)** | the AI coding agent | `npm install -g @anthropic-ai/claude-code` | run `claude` and log in |
 | **jq** | JSON parsing used by the `/develop` workflow | `brew install jq` | `jq --version` |
 
