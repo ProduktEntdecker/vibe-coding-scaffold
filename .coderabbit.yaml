@@ -1,8 +1,9 @@
-# CodeRabbit Configuration — ProduktEntdecker Org Standard
-# Docs: https://docs.coderabbit.ai/reference/configuration
+# CodeRabbit Configuration — Vibe Coding Scaffold default
+# Only used if you pick CodeRabbit (Option A in CLAUDE.md). Docs:
+# https://docs.coderabbit.ai/reference/configuration
 
-language: "de"
-tone_instructions: "Sei direkt und pragmatisch. Fokus auf Bugs und Sicherheit, nicht auf Style-Nitpicks."
+language: "en-US"
+tone_instructions: "Be direct and pragmatic. Focus on bugs and security, not style nitpicks."
 early_access: true
 
 reviews:

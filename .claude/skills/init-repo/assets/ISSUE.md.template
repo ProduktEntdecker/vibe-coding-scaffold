@@ -1,0 +1,88 @@
+## Description
+
+{{ISSUE_DESCRIPTION}}
+
+## Context
+
+- **Parent Feature**: {{PARENT_FEATURE}}
+- **Dependencies**: {{DEPENDENCIES}}
+- **Blocked By**: {{BLOCKED_BY}}
+
+---
+
+## Acceptance Criteria (MECE)
+
+> Each criterion is Mutually Exclusive (no overlap) and together they are Collectively Exhaustive (cover all cases).
+
+### Must Have
+- [ ] {{CRITERION_1}}
+- [ ] {{CRITERION_2}}
+- [ ] {{CRITERION_3}}
+
+### Edge Cases
+- [ ] {{EDGE_CASE_1}}
+- [ ] {{EDGE_CASE_2}}
+
+### Validation
+- [ ] All tests pass
+- [ ] Linter clean
+- [ ] No security warnings
+
+---
+
+## Technical Notes
+
+### Files to Create/Modify
+```
+{{FILE_1}}
+{{FILE_2}}
+{{FILE_3}}
+```
+
+### Approach
+{{TECHNICAL_APPROACH}}
+
+### API Changes (if any)
+```
+{{API_CHANGES}}
+```
+
+### Database Changes (if any)
+```
+{{DB_CHANGES}}
+```
+
+---
+
+## Out of Scope
+
+> Explicitly NOT included in this issue:
+
+- {{OUT_OF_SCOPE_1}}
+- {{OUT_OF_SCOPE_2}}
+
+---
+
+## Scope Assessment
+
+| Metric | Value |
+|--------|-------|
+| Estimated Size | {{SIZE}} (small/medium/large) |
+| Context Window | {{CONTEXT_ESTIMATE}}% |
+| Parallelizable | {{PARALLELIZABLE}} (yes/no) |
+| Agent Type | {{AGENT_TYPE}} |
+
+---
+
+## Definition of Done
+
+- [ ] All acceptance criteria met
+- [ ] Tests written and passing
+- [ ] Code reviewed and approved (see CLAUDE.md → Code Review)
+- [ ] PR merged to main
+- [ ] Branch deleted
+
+---
+
+*Template: init-repo skill*
+*Methodology: Ralph Wiggum Loop with MECE criteria*

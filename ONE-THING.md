@@ -1,16 +1,16 @@
 # ONE-THING
 
-> Was ist das EINE Ziel, das diese Session erfolgreich macht?
+> What is the ONE goal that makes this session a success?
 
-## Aktuell
-<!-- Jeden Tag/Session aktualisieren -->
-- [ ] [Beschreibe hier das wichtigste Ziel]
+## Current
+<!-- Update every day / session -->
+- [ ] [Describe the single most important goal here]
 
-## Kontext
-<!-- Warum ist das gerade das Wichtigste? -->
+## Context
+<!-- Why is this the most important thing right now? -->
 
 ## Definition of Done
-<!-- Wann ist das Ziel erreicht? -->
-- [ ] Funktioniert wie gewünscht
-- [ ] Tests grün
-- [ ] PR erstellt und reviewed
+<!-- When is the goal reached? -->
+- [ ] Works as intended
+- [ ] Tests green
+- [ ] PR created and reviewed

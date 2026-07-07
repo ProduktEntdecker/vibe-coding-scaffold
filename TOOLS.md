@@ -1,43 +1,57 @@
-# Tools & Infrastruktur
+# Tools & Infrastructure
 
-> Dokumentiere hier alle Tools, Kosten und Konfigurationen deines Setups.
-> Hilft dir den Überblick zu behalten — und Claude Code weiß, was verfügbar ist.
+> Document every tool, cost, and config in your setup here.
+> It keeps *you* oriented — and tells Claude Code what's available.
+>
+> New here? See the **Prerequisites** section in `README.md` for how to install
+> and authenticate each CLI (`gh auth login`, `vercel login`, etc.).
 
-## AI & Coding
-| Tool | Kosten | Zweck |
-|------|--------|-------|
-| Claude Code | ab $20/mo (Pro) oder $200/mo (Max) | AI Coding Agent |
-| [Code Review] | [siehe CLAUDE.md] | AI Code Review |
+## AI & coding
 
-### Code Review Optionen
-| Tool | Kosten | Setup |
-|------|--------|-------|
-| CodeRabbit | Open Source: kostenlos, Private: ab $258/year | `.coderabbit.yaml` im Repo, dann `coderabbit.ai` → Repo verbinden |
-| Claude Code | im Abo enthalten | `claude "Reviewe diesen PR"` direkt im Terminal |
-| GitHub Copilot | ab $10/mo | Automatisch in GitHub PRs |
-| Manuell | kostenlos | Review-Checkliste in `CLAUDE.md` |
+| Tool | Cost | Purpose |
+|------|------|---------|
+| Claude Code | Pro or Max subscription | AI coding agent |
+| [Code review] | [see CLAUDE.md] | AI code review |
+
+### Code-review options (GitHub PR reviewers)
+
+Add one or more to your repo — they comment independently on each PR. See
+`CLAUDE.md` for exact triggers and doc links.
+
+| Reviewer | Cost | Add it |
+|----------|------|--------|
+| CodeRabbit | Free OSS / paid private | Connect the repo at coderabbit.ai |
+| Claude | Subscription / API | Claude GitHub app (`claude-code-action`) |
+| OpenAI Codex | ChatGPT plan / API | Enable code review in Codex repo settings |
+| GitHub Copilot | Copilot subscription | Add Copilot as a PR reviewer |
+| Gemini Code Assist | Free | Install the Gemini Code Assist GitHub app |
+| Manual | Free | Review checklist in `CLAUDE.md` |
 
 ## Development
-| Tool | Kosten | Zweck |
-|------|--------|-------|
-| GitHub | Free | Repos, Issues, PRs |
-| [Deployment] | [Free/Pro] | [z.B. Vercel, Netlify, Railway] |
-| [Datenbank] | [Free/Pro] | [z.B. Supabase, PlanetScale, Turso] |
 
-## Produktivität
-| Tool | Kosten | Zweck |
-|------|--------|-------|
-| [Notizen] | [Free] | [z.B. Obsidian, Notion — für Session-Handover] |
-| [Projektmanagement] | [Free/Pro] | [z.B. Linear, GitHub Issues, Trello] |
+| Tool | Cost | Purpose |
+|------|------|---------|
+| GitHub | Free | Repos, issues, PRs |
+| GitHub CLI (`gh`) | Free | Issues/PRs from the terminal |
+| [Deployment] | [Free/Pro] | [e.g. Vercel, Netlify, Railway] |
+| [Database] | [Free/Pro] | [e.g. Supabase, PlanetScale, Turso] |
 
-## MCP Servers (optional)
-MCP (Model Context Protocol) erweitert Claude Code um externe Tools.
-Claude kann dann direkt mit diesen Services interagieren.
+## Productivity
 
-| Server | Zweck | Einrichtung |
-|--------|-------|-------------|
-| [z.B. Linear] | Issues direkt aus Claude Code | [Docs-Link] |
-| [z.B. Context7] | Framework-Docs on-demand | [Docs-Link] |
+| Tool | Cost | Purpose |
+|------|------|---------|
+| [Notes] | [Free] | [e.g. Obsidian, Notion — for session handover] |
+| [Project management] | [Free/Pro] | [e.g. Linear, GitHub Issues, Trello] |
 
-> MCP einrichten: `claude mcp add [server-name]` oder in `.claude/settings.json`
+## MCP servers (optional)
+
+MCP (Model Context Protocol) extends Claude Code with external tools, so Claude can
+interact with these services directly.
+
+| Server | Purpose | Setup |
+|--------|---------|-------|
+| [e.g. Linear] | Manage issues from inside Claude Code | [docs link] |
+| [e.g. Context7] | Framework docs on demand | [docs link] |
+
+> Add an MCP server: `claude mcp add [server-name]` or configure it in `.claude/settings.json`.
 > Docs: https://docs.anthropic.com/en/docs/claude-code/mcp
